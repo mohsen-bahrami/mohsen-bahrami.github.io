@@ -113,9 +113,7 @@ a:hover { text-decoration: underline; }
 .section-block h2 { margin-top: 0; }
 .section-block p { color: var(--muted); }
 
-/* ==========================================================================
-   FIXED PICTURE GRID & VIDEO CONTROLS SECTION
-   ========================================================================== */
+/* PICTURE GRID & VIDEO CONTROLS SECTION */
 .picture-grid { 
     display: grid; 
     grid-template-columns: repeat(2, 1fr); 
@@ -127,14 +125,14 @@ a:hover { text-decoration: underline; }
 .grid-item {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10; /* Maintains identical modern landscape box ratios */
+    aspect-ratio: 16 / 10; /* Maintains uniform landscape dimensions */
     border-radius: 14px;
     border: 1px solid var(--border);
-    overflow: hidden; /* Clips elements cleanly inside the rounded container */
-    background: #000; /* Dark background filler for any media mismatch */
+    overflow: hidden; /* Clips layout items cleanly inside rounded container boundaries */
+    background: #000; /* Dark background placeholder filler */
 }
 
-/* Force standard grid images to scale cleanly without distortion */
+/* Force standard grid images to scale cleanly without skew distortion */
 .grid-item img { 
     width: 100%; 
     height: 100%; 
@@ -142,16 +140,17 @@ a:hover { text-decoration: underline; }
     display: block;
 }
 
-/* Push video onto the front layer and fix button clicks */
+/* Push video onto the front layer and allow button clicks */
 .grid-item video {
     position: relative;
-    z-index: 5; /* Brings timeline controls above container layout bounds */
+    z-index: 9999 !important; /* Forces layout context priority over container paths */
     width: 100%;
     height: 100%;
     object-fit: cover; /* Crops media canvas to fill the grid item box completely */
     display: block;
+    pointer-events: auto !important; /* Explicitly overrides overlapping text box behaviors */
 }
-/* ========================================================================== */
+
 
 .page-title { padding: 34px; margin-bottom: 24px; }
 .page-title h1 { margin: 0 0 8px; font-size: 2rem; }
